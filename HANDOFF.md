@@ -6,11 +6,10 @@ Named `HANDOFF.md` to match what `gwinrules --check` looks for.
 
 ## Current state
 
-- **Branch:** `claude/dreamy-pascal-f8f6ss`, from `main` at `f527d68` (PR #8 merge).
-- **PR:** [mylifehealthorg/Gwin_Shared#9](https://github.com/mylifehealthorg/Gwin_Shared/pull/9), draft into `main` (this repo has no `staging`). The session is subscribed to its activity.
-- **Next change:** owner rehearses the deck and says what to cut or change. The five live-demo slides need a real `/feature` run in a pipeline project.
-- **Session:** `v0.4.5 / PR #9 — The Harness deck (rules, pipeline, safe delivery)`
-- **Earlier PRs:** #4 to #8 are merged into `main`. Nothing from them is open.
+- **Branch:** `claude/happy-sagan-6y647l`, from `main` at `2e7f3df` (PR #11 merge).
+- **PR:** draft into `main` (this repo has no `staging`). See the log, prompt 19.
+- **Next change:** run the Preference+ trial of backlog item B-001 (no `ask` list). Then decide whether it goes into the shared defaults.
+- **Earlier PRs:** #4 to #11 are merged into `main`. The deck (#9) is merged. Nothing from them is open.
 
 ## What's in the repo
 
@@ -22,6 +21,7 @@ Named `HANDOFF.md` to match what `gwinrules --check` looks for.
 | `plugins/cc-token-statusline/` | Vendored from Alfafis/cc-token-statusline v0.4.5 (MIT). Only the status line scripts, plus `LICENSE` | Done |
 | `INSTALL-PROMPT.md` | Step 6c: optional personal token status line. Previews with `--dry-run`, applies only on a second yes, skipped in cloud sessions, never fails the install. Step 7 reports it. Calls the plugin installer directly | Done |
 | `docs/talks/the-harness.html` | Presenter deck (34 slides): shared rules, the pipeline kit, safe delivery. Self-contained, speaker script on screen (N hides it) | Draft. Built from the owner's earlier Preference+ deck |
+| `BACKLOG.md` | Planned work not yet started. One item so far: B-001, remove the `ask` list (trial in Preference+) | New |
 | `HANDOFF.md` | This file | Kept up to date each prompt |
 
 ## Decisions
@@ -80,3 +80,4 @@ Each was reproduced before fixing and re-tested after.
 - **Prompt 16:** Wrote a paste-ready prompt to install cachekeeper for every cloud session (upload to claude.ai account plugins, plus setup scripts on each cloud environment, pinned to reviewed commit `af2b6c5`). cachekeeper is not in the Anthropic plugin directory (searched). Nothing changed in this repo except this line.
 - **Prompt 17:** Write access came back. Pushed `claude/dreamy-pascal-f8f6ss` (5 commits plus this one). Draft PR creation failed twice with "invalid session" from the GitHub connector.
 - **Prompt 18:** Opened draft PR #9 on the third try (the connector had reconnected). Subscribed to PR activity.
+- **Prompt 19:** Created `BACKLOG.md` with item B-001 (move every `ask` entry to `allow`; Preference+ trial, shipped 2026-11-28). The item lists the effect, four risks, per-project steps, the Gwin_Shared changes to consider, and rollback. No rules or kit files changed yet. They wait for the trial result. Refreshed the stale "Current state" above.
