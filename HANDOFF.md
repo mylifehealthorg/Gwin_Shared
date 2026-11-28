@@ -6,9 +6,9 @@ Named `HANDOFF.md` to match what `gwinrules --check` looks for.
 
 ## Current state
 
-- **Branch:** `claude/dreamy-pascal-f8f6ss`, from `main` at `f527d68` (PR #8 merge).
+- **Branch:** `claude/stoic-volta-m29141` (analysis only so far; nothing committed).
 - **PR:** [mylifehealthorg/Gwin_Shared#9](https://github.com/mylifehealthorg/Gwin_Shared/pull/9), draft into `main` (this repo has no `staging`). The session is subscribed to its activity.
-- **Next change:** owner rehearses the deck and says what to cut or change. The five live-demo slides need a real `/feature` run in a pipeline project.
+- **Next change:** owner picks which preferenceplus items to merge in (see *preferenceplus comparison* below). Earlier: owner rehearses the deck and says what to cut or change. The five live-demo slides need a real `/feature` run in a pipeline project.
 - **Session:** `v0.4.5 / PR #9 — The Harness deck (rules, pipeline, safe delivery)`
 - **Earlier PRs:** #4 to #8 are merged into `main`. Nothing from them is open.
 
@@ -80,3 +80,18 @@ Each was reproduced before fixing and re-tested after.
 - **Prompt 16:** Wrote a paste-ready prompt to install cachekeeper for every cloud session (upload to claude.ai account plugins, plus setup scripts on each cloud environment, pinned to reviewed commit `af2b6c5`). cachekeeper is not in the Anthropic plugin directory (searched). Nothing changed in this repo except this line.
 - **Prompt 17:** Write access came back. Pushed `claude/dreamy-pascal-f8f6ss` (5 commits plus this one). Draft PR creation failed twice with "invalid session" from the GitHub connector.
 - **Prompt 18:** Opened draft PR #9 on the third try (the connector had reconnected). Subscribed to PR activity.
+
+## preferenceplus comparison (2026-11-28, read-only; nothing merged yet)
+
+Compared `mylifehealthorg/preferenceplus` (`680c1c0`) and the public pipeline kit with this repo.
+
+- **Same already:** the 12 shared rules are identical to ours (only the `gwin-shared` stamp line differs). Rules 01, 09 and 10 already hold its measurement, context and test-suite lessons.
+- **Candidates to merge in (owner to pick):**
+  1. `skills/skillup`: move `skillup-kit/` here. Our `skills/` is empty.
+  2. Rule 03 and 02 updates: "derive, don't store" in the handoff header, update `HANDOFF.md` in the PR that moves state, post-merge deploy check with a background loop.
+  3. A shared `deny` baseline for `settings.json` (force push, push to `main`, `rm -rf`, `.env` reads). Left out: its "no ask list" choice and account-specific MCP ids.
+  4. Hooks: a `PreToolUse` guard for destructive commands and an `Agent`-call counter for the pipeline caps. Both are in its skillup ledger (SU-003, circuit-breaker note), not built.
+  5. A generic `handoff-freshness` CI gate. The kit ships one, but preferenceplus's copy differs.
+  6. A "browser QA in a sandboxed session" skill, generalized from its forwarder recipe.
+- **Drift to fix in preferenceplus, not here:** its `pipeline-kit/` is v1.0.3 and the public kit is v1.0.5. It has no `Read(./.env)` deny and no hooks.
+- **Open decision:** its handoff rule (update only when state changes) conflicts with our rule 03 (rewrite at every session end) and the owner's "after every prompt" preference.
