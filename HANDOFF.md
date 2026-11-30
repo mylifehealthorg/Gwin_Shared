@@ -8,10 +8,9 @@ Named `HANDOFF.md` to match what `gwinrules --check` looks for.
 
 - **Last updated:** 2026-11-30.
 - **Branch:** `main`. Start new work from it.
-- **What moved:** [mylifehealthorg/Gwin_Shared#14](https://github.com/mylifehealthorg/Gwin_Shared/pull/14) adds `docs/rules.html` (rules and changelog page). Not published.
-- **Next up:** fix the split bullet, then add a build script for the page. A session for each is waiting on #14.
-- **Open item:** `instructions/01-verification.md` has one sentence split into two bullets (from `d034dfc`). Fix it, then update the exact text in `docs/rules.html`.
-- **Open item:** `docs/rules.html` is a snapshot of `2e7f3df` that you update by hand. The repo has no build script for it yet.
+- **What moved:** [mylifehealthorg/Gwin_Shared#14](https://github.com/mylifehealthorg/Gwin_Shared/pull/14) added `docs/rules.html` (rules and changelog page) and is merged. Not published. [mylifehealthorg/Gwin_Shared#16](https://github.com/mylifehealthorg/Gwin_Shared/pull/16) fixes the split CI bullet in rule 1.
+- **Next up:** add a build script for the page (a separate session has this task).
+- **Open item:** `docs/rules.html` is a snapshot of `cb023c9` that you update by hand. The repo has no build script for it yet.
 - **Deck:** PR #9 is merged. The owner has still to rehearse it and say what to cut or change; the five live-demo slides need a real `/feature` run in a pipeline project.
 - **Other open drafts:** #12 (handoff log), #13 (`BACKLOG.md`) and #15 (handoff note).
 
