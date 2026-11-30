@@ -6,11 +6,14 @@ Named `HANDOFF.md` to match what `gwinrules --check` looks for.
 
 ## Current state
 
-- **Branch:** `claude/dreamy-pascal-f8f6ss`, from `main` at `f527d68` (PR #8 merge).
-- **PR:** [mylifehealthorg/Gwin_Shared#9](https://github.com/mylifehealthorg/Gwin_Shared/pull/9), draft into `main` (this repo has no `staging`). The session is subscribed to its activity.
-- **Next change:** owner rehearses the deck and says what to cut or change. The five live-demo slides need a real `/feature` run in a pipeline project.
-- **Session:** `v0.4.5 / PR #9 — The Harness deck (rules, pipeline, safe delivery)`
-- **Earlier PRs:** #4 to #8 are merged into `main`. Nothing from them is open.
+- **Last updated:** 2026-11-30.
+- **Branch:** `main`. Start new work from it.
+- **What moved:** [mylifehealthorg/Gwin_Shared#14](https://github.com/mylifehealthorg/Gwin_Shared/pull/14) adds `docs/rules.html` (rules and changelog page). Not published.
+- **Next up:** fix the split bullet, then add a build script for the page. A session for each is waiting on #14.
+- **Open item:** `instructions/01-verification.md` has one sentence split into two bullets (from `d034dfc`). Fix it, then update the exact text in `docs/rules.html`.
+- **Open item:** `docs/rules.html` is a snapshot of `2e7f3df` that you update by hand. The repo has no build script for it yet.
+- **Deck:** PR #9 is merged. The owner has still to rehearse it and say what to cut or change; the five live-demo slides need a real `/feature` run in a pipeline project.
+- **Other open drafts:** #12 (handoff log), #13 (`BACKLOG.md`) and #15 (handoff note).
 
 ## What's in the repo
 
