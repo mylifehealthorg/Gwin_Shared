@@ -8,9 +8,9 @@ Named `HANDOFF.md` to match what `gwinrules --check` looks for.
 
 - **Last updated:** 2026-11-30.
 - **Branch:** `main`. Start new work from it.
-- **What moved:** [mylifehealthorg/Gwin_Shared#14](https://github.com/mylifehealthorg/Gwin_Shared/pull/14) added `docs/rules.html` (rules and changelog page) and is merged. Not published. The split CI bullet in rule 1 is fixed on branch `claude/kind-hopper-81c2b2`, in [mylifehealthorg/Gwin_Shared#16](https://github.com/mylifehealthorg/Gwin_Shared/pull/16) into `main`, not merged.
-- **Next up:** review and merge #16. Then add a build script for the page (a separate session has this task).
-- **Open item:** `docs/rules.html` is a snapshot of `cb023c9` that you update by hand. The repo has no build script for it yet.
+- **What moved:** [mylifehealthorg/Gwin_Shared#14](https://github.com/mylifehealthorg/Gwin_Shared/pull/14) added `docs/rules.html` (rules and changelog page) and is merged. Not published. [mylifehealthorg/Gwin_Shared#16](https://github.com/mylifehealthorg/Gwin_Shared/pull/16) (split CI bullet fix, branch `claude/kind-hopper-81c2b2`) is open. Branch `claude/wonderful-rosalind-4e3d9c` adds `scripts/build-rules-page` and starts from the branch of #16.
+- **Next up:** review and merge #16, then review and merge the build-script pull request.
+- **Open item:** in `docs/rules.html`, people write the summaries and the changelog by hand. The build script changes only the exact rule text and the commit stamp. No CI job runs `build-rules-page --check`. The changelog has no entry for #14.
 - **Deck:** PR #9 is merged. The owner has still to rehearse it and say what to cut or change; the five live-demo slides need a real `/feature` run in a pipeline project.
 - **Other open drafts:** #12 (handoff log), #13 (`BACKLOG.md`) and #15 (handoff note).
 

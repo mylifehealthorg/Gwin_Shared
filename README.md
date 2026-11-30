@@ -14,7 +14,7 @@ Central shared repository for AI coding tool configuration: instructions, script
 | [`commands/`](commands/) | Slash commands (`*.md`). |
 | [`mcp/`](mcp/) | MCP server configs (`.mcp.json` examples) — **no secrets**. |
 | [`scripts/`](scripts/) | Helper scripts (install/sync, setup, utilities). |
-| [`docs/`](docs/) | Talks and explainers about this repo (e.g. [`docs/talks/the-harness.html`](docs/talks/the-harness.html), a presenter deck on the rules, pipeline and safe delivery). [`docs/rules.html`](docs/rules.html) explains each rule and lists changes; update it when a rule changes. |
+| [`docs/`](docs/) | Talks and explainers about this repo (e.g. [`docs/talks/the-harness.html`](docs/talks/the-harness.html), a presenter deck on the rules, pipeline and safe delivery). [`docs/rules.html`](docs/rules.html) explains each rule and lists changes. After a rule changes, [rebuild it](#rules-page-docsruleshtml). |
 
 ## Conventions
 
@@ -78,6 +78,29 @@ Edit rules here, never in a project's copy. A project overrides a shared rule on
 its own `CLAUDE.md`. Pipeline agents (`po`, `code`, `qa`, `reviewer`) come from
 [gwin-claude-agent-pipeline-kit](https://github.com/mylifehealthorg/gwin-claude-agent-pipeline-kit), installed and
 committed per project.
+
+## Rules page: `docs/rules.html`
+
+After you change a rule in `instructions/`, do these steps:
+
+1. Commit the rule file.
+2. Run the script from any folder in this repo clone:
+
+```powershell
+./scripts/build-rules-page.ps1          # rebuild the page
+./scripts/build-rules-page.ps1 -Check   # only report if the page is out of date
+```
+
+```bash
+scripts/build-rules-page.sh [--check]
+```
+
+3. Update the rule summary and the changelog in `docs/rules.html` by hand.
+4. Commit the page.
+
+The script changes only the "Exact rule text" blocks and the commit stamp. It needs Python 3.8 or later, and git.
+It stops if a rule file has no card on the page, or if a rule uses Markdown that it cannot show (for example, a
+table or a link).
 
 ## Personal extras on this machine: `install`
 
