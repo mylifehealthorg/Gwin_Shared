@@ -84,23 +84,27 @@ committed per project.
 After you change a rule in `instructions/`, do these steps:
 
 1. Commit the rule file.
-2. Run the script from any folder in this repo clone:
+2. Run the script from the repository root:
 
 ```powershell
 ./scripts/build-rules-page.ps1          # rebuild the page
-./scripts/build-rules-page.ps1 -Check   # only report if the page is out of date
+./scripts/build-rules-page.ps1 -Check   # only report if the rule text is out of date
 ```
 
 ```bash
 scripts/build-rules-page.sh [--check]
 ```
 
-3. Update the rule summary and the changelog in `docs/rules.html` by hand.
+3. Update the rule title, the rule summary and the changelog in `docs/rules.html` by hand. The script does not
+   read the `##` title of a rule file.
 4. Commit the page.
 
-The script changes only the "Exact rule text" blocks and the commit stamp. It needs Python 3.8 or later, and git.
-It stops if a rule file has no card on the page, or if a rule uses Markdown that it cannot show (for example, a
-table or a link).
+The script changes only the "Exact rule text" blocks and the commit stamp. It needs Python 3.8 or later, and git
+for the stamp. The check option compares only the rule text. It does not check the commit stamp.
+
+The script stops if a rule file has no card on the page. It also stops if a rule uses Markdown that it cannot
+show (for example, a table, a link or a second heading). A rule can use a first `##` title, paragraphs, `-` and
+`1.` lists, code spans, `**bold**` and `*italic*`.
 
 ## Personal extras on this machine: `install`
 

@@ -9,9 +9,10 @@ Named `HANDOFF.md` to match what `gwinrules --check` looks for.
 - **Last updated:** 2026-11-30.
 - **Branch:** `main`. Start new work from it.
 - **What moved:** [mylifehealthorg/Gwin_Shared#14](https://github.com/mylifehealthorg/Gwin_Shared/pull/14) added `docs/rules.html` (rules and changelog page) and is merged. Not published. [mylifehealthorg/Gwin_Shared#16](https://github.com/mylifehealthorg/Gwin_Shared/pull/16) fixed the split CI bullet in rule 1 and is merged. [mylifehealthorg/Gwin_Shared#17](https://github.com/mylifehealthorg/Gwin_Shared/pull/17) (branch `claude/wonderful-rosalind-4e3d9c`, into `main`) adds `scripts/build-rules-page` and is not merged.
-- **Next up:** fix the review findings on [mylifehealthorg/Gwin_Shared#17](https://github.com/mylifehealthorg/Gwin_Shared/pull/17), get a fresh review, then merge it. After that, a separate session adds a CI check for the page (it waits for #17).
-- **Open item:** a self-review of #17 found 10 problems, 6 important, not fixed. Examples: from a PowerShell prompt, `build-rules-page.ps1 --check` rewrites the page; some Markdown shows wrongly without an error.
-- **Open item:** in `docs/rules.html`, people write the summaries and the changelog by hand. The build script changes only the exact rule text and the commit stamp. No CI job runs `build-rules-page --check`. The changelog has no entry for #14.
+- **Next up:** get a fresh-context review of [mylifehealthorg/Gwin_Shared#17](https://github.com/mylifehealthorg/Gwin_Shared/pull/17), then merge it. After that, a separate session adds a CI check for the page (it waits for #17).
+- **Review fixes:** a self-review of #17 found 10 problems. All 10 are fixed on the branch. The fixes have no fresh-context review yet. Not tested on Linux or macOS.
+- **For the CI check:** `build-rules-page --check` compares only the rule text. It does not need git history, and it does not check the commit stamp.
+- **Open item:** in `docs/rules.html`, people write the titles, summaries and changelog by hand. The build script changes only the exact rule text and the commit stamp. No CI job runs `build-rules-page --check`. The changelog has no entry for #14.
 - **Deck:** PR #9 is merged. The owner has still to rehearse it and say what to cut or change; the five live-demo slides need a real `/feature` run in a pipeline project.
 - **Other open drafts:** #12 (handoff log), #13 (`BACKLOG.md`) and #15 (handoff note).
 

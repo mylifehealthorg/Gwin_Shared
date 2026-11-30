@@ -1,6 +1,19 @@
 # Supports: any AI coding tool or a plain terminal (PowerShell). Needs Python 3.8 or later and git.
 # Rebuild the "Exact rule text" in docs/rules.html. Usage: build-rules-page.ps1 [-Check]
-param([switch]$Check)
+# --check works too. Any other argument is an error, so that a typing error cannot rewrite the page.
+[CmdletBinding()]
+param(
+    [switch]$Check,
+    [Parameter(ValueFromRemainingArguments)][string[]]$Extra
+)
+
+foreach ($argument in $Extra) {
+    if ($argument -cne '--check') {
+        Write-Error "Unknown argument: $argument. Usage: build-rules-page.ps1 [-Check]"
+        exit 2
+    }
+    $Check = $true
+}
 
 $script = Join-Path $PSScriptRoot 'build-rules-page.py'
 $rest = @(if ($Check) { '--check' })
