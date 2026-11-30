@@ -6,14 +6,14 @@ Named `HANDOFF.md` to match what `gwinrules --check` looks for.
 
 ## Current state
 
-- **Last updated:** 2026-11-28.
-- **Branch:** `claude/rules-changelog-page-fab8c8`, from `main` at `2e7f3df` (PR #11 merge).
-- **PR:** [mylifehealthorg/Gwin_Shared#14](https://github.com/mylifehealthorg/Gwin_Shared/pull/14) into `main` (this repo has no `staging`). Adds `docs/rules.html` (rules and changelog page) and a README line. Docs only, not published.
-- **Next up:** fresh-context review of #14, then the owner merges. Dark mode on the page is not checked.
+- **Last updated:** 2026-11-30.
+- **Branch:** `main`. Start new work from it.
+- **What moved:** [mylifehealthorg/Gwin_Shared#14](https://github.com/mylifehealthorg/Gwin_Shared/pull/14) adds `docs/rules.html` (rules and changelog page). Not published.
+- **Next up:** fix the split bullet, then add a build script for the page. A session for each is waiting on #14.
 - **Open item:** `instructions/01-verification.md` has one sentence split into two bullets (from `d034dfc`). Fix it, then update the exact text in `docs/rules.html`.
-- **Open item:** `docs/rules.html` is a hand-updated snapshot of `2e7f3df`. Its build script is not in the repo.
+- **Open item:** `docs/rules.html` is a snapshot of `2e7f3df` that you update by hand. The repo has no build script for it yet.
 - **Deck:** PR #9 is merged. The owner has still to rehearse it and say what to cut or change; the five live-demo slides need a real `/feature` run in a pipeline project.
-- **Other open drafts:** #12 (handoff log) and #13 (`BACKLOG.md`).
+- **Other open drafts:** #12 (handoff log), #13 (`BACKLOG.md`) and #15 (handoff note).
 
 ## What's in the repo
 
