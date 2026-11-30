@@ -8,8 +8,9 @@ Named `HANDOFF.md` to match what `gwinrules --check` looks for.
 
 - **Last updated:** 2026-11-30.
 - **Branch:** `main`. Start new work from it.
-- **What moved:** [mylifehealthorg/Gwin_Shared#14](https://github.com/mylifehealthorg/Gwin_Shared/pull/14) added `docs/rules.html` (rules and changelog page) and is merged. Not published. [mylifehealthorg/Gwin_Shared#16](https://github.com/mylifehealthorg/Gwin_Shared/pull/16) (split CI bullet fix, branch `claude/kind-hopper-81c2b2`) is open. [mylifehealthorg/Gwin_Shared#17](https://github.com/mylifehealthorg/Gwin_Shared/pull/17) (branch `claude/wonderful-rosalind-4e3d9c`) adds `scripts/build-rules-page`. It starts from the branch of #16 and is not merged.
-- **Next up:** review and merge #16, then review and merge [mylifehealthorg/Gwin_Shared#17](https://github.com/mylifehealthorg/Gwin_Shared/pull/17) (build script, into `main`).
+- **What moved:** [mylifehealthorg/Gwin_Shared#14](https://github.com/mylifehealthorg/Gwin_Shared/pull/14) added `docs/rules.html` (rules and changelog page) and is merged. Not published. [mylifehealthorg/Gwin_Shared#16](https://github.com/mylifehealthorg/Gwin_Shared/pull/16) fixed the split CI bullet in rule 1 and is merged. [mylifehealthorg/Gwin_Shared#17](https://github.com/mylifehealthorg/Gwin_Shared/pull/17) (branch `claude/wonderful-rosalind-4e3d9c`, into `main`) adds `scripts/build-rules-page` and is not merged.
+- **Next up:** fix the review findings on [mylifehealthorg/Gwin_Shared#17](https://github.com/mylifehealthorg/Gwin_Shared/pull/17), get a fresh review, then merge it. After that, a separate session adds a CI check for the page (it waits for #17).
+- **Open item:** a self-review of #17 found 10 problems, 6 important, not fixed. Examples: from a PowerShell prompt, `build-rules-page.ps1 --check` rewrites the page; some Markdown shows wrongly without an error.
 - **Open item:** in `docs/rules.html`, people write the summaries and the changelog by hand. The build script changes only the exact rule text and the commit stamp. No CI job runs `build-rules-page --check`. The changelog has no entry for #14.
 - **Deck:** PR #9 is merged. The owner has still to rehearse it and say what to cut or change; the five live-demo slides need a real `/feature` run in a pipeline project.
 - **Other open drafts:** #12 (handoff log), #13 (`BACKLOG.md`) and #15 (handoff note).
