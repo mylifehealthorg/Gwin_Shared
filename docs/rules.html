@@ -42,7 +42,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
 <main>
 <h1>Gwin Shared Rules</h1>
 <p>Twelve rules that AI coding sessions follow in every project. They are written for Claude Code. Other tools can also read them, because they are plain Markdown.</p>
-<nav><a href="#how">How they work</a><a href="#rules">Rules</a><a href="#changelog">Changelog</a></nav>
+<nav><a href="#how">How they work</a><a href="#rules">Rules</a><a href="#pipeline">Agent pipeline kit</a><a href="#changelog">Changelog</a></nav>
 
 <h2 id="how">How they work</h2>
 <ul>
@@ -50,6 +50,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
 <li>Edit a rule in the shared repository, not in the copy. Then run <code>gwinrules</code> again.</li>
 <li>A project can override a rule only if its <code>CLAUDE.md</code> file says so clearly.</li>
 <li><code>gwinrules --check</code> reports if each rule can work in a project.</li>
+<li>The rules say how to work. The <a href="#pipeline">agent pipeline kit</a> is a team of helper agents that follow those rules to build a feature.</li>
 <li>A hook also reminds Claude to rename the session after it opens or merges a pull request.</li>
 <li>&ldquo;Owner&rdquo; means the person who is responsible for the project.</li>
 </ul>
@@ -142,6 +143,56 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
 <details><summary>Exact rule text</summary><div class="full"><p>Applies to every response to the owner: answers, handoffs, PR summaries and subagent returns.</p><ul><li>Write in ASD-STE100 Simplified Technical English:<ul><li>Use approved, simple words, with one meaning for each word. Use the same word for the same thing every time.</li><li>Keep sentences short: 20 words or fewer for instructions, 25 words or fewer for descriptions.</li><li>Put one instruction in each sentence. Write instructions as commands ("Run the tests.").</li><li>Use the active voice and the simple tenses (present, past, future).</li><li>Do not remove articles (a, an, the) or verbs to make the text shorter.</li><li>Use a vertical list for steps, and for more than two items.</li><li>Keep each paragraph to one topic and six sentences or fewer.</li></ul></li><li>Technical names are exempt. Keep code, commands, file names, product names and error messages exact.</li><li>When you brief a subagent, tell it to write its return in ASD-STE100. A subagent may not load this file.</li></ul></div>
 <p class="src"><a href="https://github.com/mylifehealthorg/Gwin_Shared/blob/main/instructions/12-ste100-writing.md">instructions/12-ste100-writing.md</a></p></details>
 </article>
+
+<h2 id="pipeline">The agent pipeline kit</h2>
+<p>The kit lets Claude Code take a feature from idea to production with four helper agents. The owner signs off at two points only: the design, and the result on the staging site. The kit is a set of Markdown and JSON files that you copy into a project. It installs nothing and runs nothing on its own. It is in a separate public repository: <a href="https://github.com/mylifehealthorg/gwin-claude-agent-pipeline-kit">gwin-claude-agent-pipeline-kit</a>. Version 1.0.5 when this page was written.</p>
+
+<div class="rule">
+<h3>The flow</h3>
+<ol>
+<li>The owner types <code>/feature</code> and describes what to build.</li>
+<li><strong>po</strong> researches, then writes the design document, HTML mockups, regression scenarios and a prompt for the coding agent.</li>
+<li><strong>Gate 1:</strong> the owner approves the design and the mockups.</li>
+<li><strong>code</strong> builds the change and opens a pull request.</li>
+<li><strong>qa</strong> tests the pull request preview and posts evidence. <strong>reviewer</strong> reads the change with fresh context and no write tools, then answers APPROVE or BLOCK.</li>
+<li>The main Claude Code session merges to <code>staging</code>.</li>
+<li><strong>Gate 2:</strong> the owner tests the result on the staging site.</li>
+<li>A promotion pull request moves the change to <code>main</code>.</li>
+</ol>
+<p class="purpose">The main Claude Code session is the orchestrator. It runs the agents, checks their evidence and does the merges. An agent never merges its own work.</p>
+</div>
+
+<div class="rule">
+<h3>Limits that stop loops</h3>
+<ul>
+<li>2 fix attempts for each pull request, and 2 test cycles on staging.</li>
+<li>A checkpoint after every 10 agent calls, and a hard stop at 30.</li>
+<li>Every <code>git push</code> shows a permission prompt. Commands outside the safe list also ask first.</li>
+</ul>
+</div>
+
+<div class="rule">
+<h3>How the kit uses the rules</h3>
+<ul>
+<li>Rule 2, branching and release: pull requests go to <code>staging</code>, the author never merges, a fresh reviewer checks each change, and only the owner releases to <code>main</code>.</li>
+<li>Rule 3, <code>HANDOFF.md</code>: the kit keeps its open state in that file. An optional GitHub check fails a pull request when the file is out of date.</li>
+<li>Rule 6, model routing: <code>po</code> uses the advanced tier at high effort. <code>code</code>, <code>qa</code> and <code>reviewer</code> use the standard tier at medium effort.</li>
+<li>Rule 1, verify evidence: the orchestrator checks the evidence from <code>qa</code> and the reviewer. It does not trust their reports alone.</li>
+</ul>
+</div>
+
+<div class="rule">
+<h3>What the kit does not do</h3>
+<ul>
+<li>The permissions file is a seatbelt, not a sandbox. It matches the text of commands, and anything that can run code can get around it.</li>
+<li>The real controls are the pipeline rules in the project's <code>CLAUDE.md</code> and the owner's approval at both gates. For a hard stop, turn on branch protection for the production branch.</li>
+<li>The caps are conventions, not hooks. Settings apply only to new sessions.</li>
+<li>The kit has had little use on real projects. Read its <code>KNOWN-GAPS.md</code> file before you rely on it.</li>
+</ul>
+</div>
+
+<h3>Install</h3>
+<p>For a project, use <code>INSTALL-PROMPT.md</code> in this repository. It runs <code>gwinrules</code>, then installs the kit and asks you one set of plain questions. It shows each change before it writes the change. After the install, close and reopen Claude Code, then type <code>/feature</code>.</p>
 
 <h2 id="changelog">Changelog</h2>
 <p>This list shows changes that are in <code>main</code>. The newest change is first.</p>
