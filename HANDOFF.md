@@ -6,10 +6,11 @@ Named `HANDOFF.md` to match what `gwinrules --check` looks for.
 
 ## Current state
 
-- **Last updated:** 2026-11-30.
-- **Branch:** `main`. Start new work from it.
+- **Last updated:** 2026-12-01.
+- **Branch:** `claude/rules-page-pipeline-kit` (this PR). Start other work from `main`.
 - **What moved:** [mylifehealthorg/Gwin_Shared#14](https://github.com/mylifehealthorg/Gwin_Shared/pull/14) added `docs/rules.html` (rules and changelog page) and is merged. Not published. [mylifehealthorg/Gwin_Shared#16](https://github.com/mylifehealthorg/Gwin_Shared/pull/16) fixes the split CI bullet in rule 1.
-- **Next up:** add a build script for the page (a separate session has this task).
+- **This PR:** `docs/rules.html` has a new section on the agent pipeline kit (flow, two gates, limits, how it uses the rules). The owner wants the page public: after the merge, turn on GitHub Pages for `main` and `/docs`. The link is then `https://mylifehealthorg.github.io/Gwin_Shared/rules.html`.
+- **Next up:** merge this PR (owner), turn on Pages, then merge the build script (#17) after its review findings are fixed.
 - **Open item:** `docs/rules.html` is a snapshot of `cb023c9` that you update by hand. The repo has no build script for it yet.
 - **Deck:** PR #9 is merged. The owner has still to rehearse it and say what to cut or change; the five live-demo slides need a real `/feature` run in a pipeline project.
 - **Other open drafts:** #12 (handoff log), #13 (`BACKLOG.md`) and #15 (handoff note).
