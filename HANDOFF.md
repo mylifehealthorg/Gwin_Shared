@@ -6,12 +6,14 @@ Named `HANDOFF.md` to match what `gwinrules --check` looks for.
 
 ## Current state
 
-- **Last updated:** 2026-12-01.
-- **Branch:** `claude/rules-page-pipeline-kit` (this PR). Start other work from `main`.
-- **What moved:** [mylifehealthorg/Gwin_Shared#14](https://github.com/mylifehealthorg/Gwin_Shared/pull/14) added `docs/rules.html` (rules and changelog page) and is merged. Not published. [mylifehealthorg/Gwin_Shared#16](https://github.com/mylifehealthorg/Gwin_Shared/pull/16) fixes the split CI bullet in rule 1.
-- **This PR:** `docs/rules.html` has a new section on the agent pipeline kit (flow, two gates, limits, how it uses the rules). The owner wants the page public: after the merge, turn on GitHub Pages for `main` and `/docs`. The link is then `https://mylifehealthorg.github.io/Gwin_Shared/rules.html`.
-- **Next up:** merge this PR (owner), turn on Pages, then merge the build script (#17) after its review findings are fixed.
-- **Open item:** `docs/rules.html` is a snapshot of `cb023c9` that you update by hand. The repo has no build script for it yet.
+- **Last updated:** 2026-12-13.
+- **Branch:** `main`. Start new work from it.
+- **What moved:** [mylifehealthorg/Gwin_Shared#14](https://github.com/mylifehealthorg/Gwin_Shared/pull/14) added `docs/rules.html` (rules and changelog page). [mylifehealthorg/Gwin_Shared#16](https://github.com/mylifehealthorg/Gwin_Shared/pull/16) fixed the split CI bullet in rule 1. [mylifehealthorg/Gwin_Shared#18](https://github.com/mylifehealthorg/Gwin_Shared/pull/18) added the agent pipeline kit section. [mylifehealthorg/Gwin_Shared#17](https://github.com/mylifehealthorg/Gwin_Shared/pull/17) adds `scripts/build-rules-page`. All four are merged.
+- **Published:** GitHub Pages serves `main` from `/docs`. The page is live at `https://mylifehealthorg.github.io/Gwin_Shared/rules.html`. All of `docs/` is public there.
+- **Next up:** a separate session adds a CI check for the page.
+- **Review:** a fresh-context review of #17 gave APPROVE with no merge blockers. Its minor findings are open: the script does not stop on some Markdown that it cannot show (for example a table with no first pipe, or an HTML comment); some `**` globs outside code spans lose asterisks; the commit stamp can be old or wrong (uncommitted rule, or squash merge), so use merge commits. Not tested on Linux or macOS.
+- **For the CI check:** `build-rules-page --check` compares only the rule text. It does not need git history, and it does not check the commit stamp.
+- **Open item:** in `docs/rules.html`, people write the titles, summaries, the pipeline kit section and the changelog by hand. The build script changes only the exact rule text and the commit stamp. No CI job runs `build-rules-page --check`. The changelog has no entry for #14.
 - **Deck:** PR #9 is merged. The owner has still to rehearse it and say what to cut or change; the five live-demo slides need a real `/feature` run in a pipeline project.
 - **Other open drafts:** #12 (handoff log), #13 (`BACKLOG.md`) and #15 (handoff note).
 
