@@ -15,5 +15,3 @@
   again before reporting.
 - In UI checks, measure the element that can overflow, not a container that hides its overflow. A CSS class
   injected into a running page only works if it already exists in the compiled CSS.
-
-STALE TEST line.
