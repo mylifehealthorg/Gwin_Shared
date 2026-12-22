@@ -1,0 +1,20 @@
+# Supports: GitHub Actions. Fails a pull request if docs/rules.html does not match instructions/*.md.
+# To fix a failure, run: sh scripts/build-rules-page.sh   Then commit docs/rules.html.
+# This job does not check the commit stamp on the page. The stamp needs full git history, and a merge can
+# change the correct commit with no change to the rule text. It checks only the exact rule text.
+name: rules-page
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rules-page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the rule text on the page is current
+        run: sh scripts/build-rules-page.sh --check
