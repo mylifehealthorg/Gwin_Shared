@@ -18,3 +18,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check that the rule text on the page is current
         run: sh scripts/build-rules-page.sh --check
+      - name: TEMP shallow probe
+        if: always()
+        run: |
+          git rev-parse --is-shallow-repository
+          sh scripts/build-rules-page.sh
+          git diff --stat
+          grep -o 'at commit [0-9a-f]*' docs/rules.html
+          grep -o 'commit <code>[0-9a-f]*</code> ([0-9-]*)' docs/rules.html
